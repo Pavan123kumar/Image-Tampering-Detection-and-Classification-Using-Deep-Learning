@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Image Tampering Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome for icons -->
+    <style>
+   /* Background Video Styling */
+#background-video {
+    position: fixed; /* Make the video fixed to the background */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Make the video span the entire viewport width */
+    height: 100vh; /* Make the video span the entire viewport height */
+    object-fit: cover; /* Ensures the video covers the entire screen */
+    z-index: -1; /* Sends the video behind the content */
+    pointer-events: none; /* Ensures the video doesn't interfere with clicking */
+}
+
+        /* Basic Reset */
+        body, h1, form, input, button {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Header Styles */
+        header {
+            
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* Form Styles */
+        form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+        }
+
+        .form-group input:focus {
+            border-color: #007bff;
+            outline: none;
+            background-color: #fff;
+        }
+
+        .form-group .form-control {
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2rem;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+           
+            color: #fff;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+ <!-- Background Video -->
+    <video autoplay muted loop id="background-video">
+        <source src="static/video.mp4" type="video/mp4">
+    </video>
+    <!-- Header Section -->
+    <header>
+        <h1>Register for Image Tampering Detection</h1>
+        <p>Complete the form below to create your account</p>
+    </header>
+
+    <!-- Form Section -->
+    <div class="container">
+        <form method="POST">
+            {{ form.hidden_tag() }}  <!-- CSRF Token -->
+            
+            <div class="form-group">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control", placeholder="Enter your username") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.firstname.label(class="form-label") }}
+                {{ form.firstname(class="form-control", placeholder="Enter your first name") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.lastname.label(class="form-label") }}
+                {{ form.lastname(class="form-control", placeholder="Enter your last name") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder="Enter your email address") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.phone_number.label(class="form-label") }}
+                {{ form.phone_number(class="form-control", placeholder="Enter your phone number") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control", placeholder="Enter your password") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label(class="form-label") }}
+                {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+            </div>
+
+            <button type="submit">Create Account</button>
+        </form>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Image Tampering Detection. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
